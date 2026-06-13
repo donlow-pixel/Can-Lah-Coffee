@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can Lah Coffee — Our Kopi Is Your Therapy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kopi: #2B1B12;          /* deep brewed kopi */
+    --milk: #FBF6EC;          /* condensed-milk cream */
+    --green: #0E6B4F;         /* kopitiam signboard green */
+    --green-dark: #0A523D;
+    --gold: #D9A441;          /* condensed-milk tin gold */
+    --rule: #E4D9C6;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Karla', sans-serif;
+    background:var(--milk);
+    color:var(--kopi);
+    line-height:1.6;
+  }
+  h1,h2,.display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+  }
+
+  /* ---- mosaic tile strip (kopitiam floor) ---- */
+  .tile-strip{
+    height:14px;
+    background:
+      repeating-linear-gradient(90deg,
+        var(--green) 0 14px, var(--milk) 14px 16px,
+        var(--gold) 16px 30px, var(--milk) 30px 32px,
+        var(--kopi) 32px 46px, var(--milk) 46px 48px);
+  }
+
+  /* ---- header ---- */
+  header{
+    background:var(--green);
+    color:var(--milk);
+    padding:14px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  header .brand{
+    font-family:'Anton', sans-serif;
+    font-size:1.25rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  header nav a{
+    color:var(--milk);
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.9rem;
+    margin-left:18px;
+    border-bottom:2px solid transparent;
+    padding-bottom:2px;
+  }
+  header nav a:hover, header nav a:focus-visible{ border-bottom-color:var(--gold); }
+  a:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; }
+
+  /* ---- hero ---- */
+  .hero{
+    background:var(--green);
+    color:var(--milk);
+    text-align:center;
+    padding:72px 20px 84px;
+    position:relative;
+  }
+  .hero .eyebrow{
+    display:inline-block;
+    border:2px solid var(--gold);
+    color:var(--gold);
+    font-weight:800;
+    font-size:0.78rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    padding:6px 14px;
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 9vw, 5.5rem);
+    line-height:1.02;
+    max-width:14ch;
+    margin:0 auto 20px;
+  }
+  .hero h1 .gold{ color:var(--gold); }
+  .hero p.tagline{
+    font-size:clamp(1rem, 2.6vw, 1.3rem);
+    font-style:italic;
+    max-width:34ch;
+    margin:0 auto 34px;
+    color:#EDE4D2;
+  }
+  .hero .cta{
+    display:inline-block;
+    background:var(--gold);
+    color:var(--kopi);
+    font-weight:800;
+    text-decoration:none;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-size:0.95rem;
+    padding:14px 30px;
+    border:3px solid var(--kopi);
+    box-shadow:5px 5px 0 var(--kopi);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .hero .cta:hover{ transform:translate(2px,2px); box-shadow:3px 3px 0 var(--kopi); }
+
+  /* ---- sections ---- */
+  section{ padding:64px 20px; max-width:880px; margin:0 auto; }
+  section h2{
+    font-size:clamp(1.7rem, 5vw, 2.4rem);
+    margin-bottom:8px;
+  }
+  .section-note{
+    color:var(--green);
+    font-weight:800;
+    font-size:0.78rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .lede{ max-width:60ch; margin-bottom:34px; }
+
+  /* ---- menu board ---- */
+  .menu-board{
+    background:#fff;
+    border:3px solid var(--kopi);
+    box-shadow:8px 8px 0 var(--green);
+    padding:34px 28px;
+  }
+  .menu-group + .menu-group{ margin-top:30px; }
+  .menu-group h3{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    color:var(--green);
+    font-size:1.05rem;
+    letter-spacing:0.1em;
+    border-bottom:2px solid var(--rule);
+    padding-bottom:6px;
+    margin-bottom:14px;
+  }
+  .item{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .item .name{ font-weight:800; white-space:nowrap; }
+  .item .dots{
+    flex:1;
+    border-bottom:2px dotted #B9AB92;
+    transform:translateY(-4px);
+    min-width:24px;
+  }
+  .item .price{ font-weight:800; color:var(--green); white-space:nowrap; }
+  .item .desc{
+    flex-basis:100%;
+    font-size:0.92rem;
+    color:#5C4A3B;
+    margin-top:-8px;
+    margin-bottom:4px;
+  }
+  .item-row{ display:flex; flex-wrap:wrap; }
+
+  /* ---- find us / hours ---- */
+  .info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  .info-card{
+    background:#fff;
+    border:3px solid var(--kopi);
+    padding:26px 24px;
+  }
+  .info-card.green{
+    background:var(--green);
+    color:var(--milk);
+    border-color:var(--green-dark);
+  }
+  .info-card h3{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-size:1.05rem;
+    margin-bottom:14px;
+  }
+  .info-card.green h3{ color:var(--gold); }
+  .hours-row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:7px 0;
+    border-bottom:1px solid rgba(251,246,236,0.25);
+    font-size:0.95rem;
+  }
+  .hours-row:last-child{ border-bottom:none; }
+  .hours-row .day{ font-weight:800; }
+  .info-card p{ margin-bottom:10px; font-size:0.97rem; }
+  .info-card a{ color:var(--green); font-weight:800; }
+  .pill{
+    display:inline-block;
+    background:var(--gold);
+    color:var(--kopi);
+    font-weight:800;
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    padding:4px 10px;
+    margin-top:8px;
+  }
+
+  /* ---- footer ---- */
+  footer{
+    background:var(--kopi);
+    color:#D8CCBA;
+    text-align:center;
+    padding:30px 20px;
+    font-size:0.9rem;
+  }
+  footer .brand{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--milk);
+    display:block;
+    margin-bottom:6px;
+  }
+
+  @media (max-width:640px){
+    header{ justify-content:center; text-align:center; }
+    header nav a{ margin:0 9px; }
+    .info-grid{ grid-template-columns:1fr; }
+    section{ padding:48px 18px; }
+    .menu-board{ box-shadow:5px 5px 0 var(--green); padding:26px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .hero .cta{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="tile-strip" aria-hidden="true"></div>
+
+<header>
+  <div class="brand">Can Lah Coffee</div>
+  <nav aria-label="Main">
+    <a href="#menu">Menu</a>
+    <a href="#find-us">Find Us</a>
+    <a href="#hours">Hours</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <span class="eyebrow">Kopitiam · Est. 2021 · Singapore</span>
+    <h1>Our Kopi Is Your <span class="gold">Therapy</span> For Starting Your Day</h1>
+    <p class="tagline">Strong sock-brewed kopi, kaya toast done proper, and zero judgement before 9am. Can or not? Can lah.</p>
+    <a class="cta" href="#menu">See the menu</a>
+  </div>
+
+  <!-- MENU -->
+  <section id="menu">
+    <p class="section-note">The wall menu</p>
+    <h2>Short Menu, Long Tradition</h2>
+    <p class="lede">Every cup is brewed the kopitiam way — roasted with margarine and sugar, pulled through a cotton sock filter. Order like a local or just point; both also can.</p>
+
+    <div class="menu-board">
+      <div class="menu-group">
+        <h3>Kopi (Coffee)</h3>
+        <div class="item item-row">
+          <span class="name">Kopi</span><span class="dots"></span><span class="price">$1.80</span>
+          <span class="desc">Black coffee with condensed milk — the classic.</span>
+        </div>
+        <div class="item item-row">
+          <span class="name">Kopi-O</span><span class="dots"></span><span class="price">$1.60</span>
+          <span class="desc">Black coffee with sugar, no milk.</span>
+        </div>
+        <div class="item item-row">
+          <span class="name">Kopi-C</span><span class="dots"></span><span class="price">$2.00</span>
+          <span class="desc">Coffee with evaporated milk and sugar — lighter, silkier.</span>
+        </div>
+        <div class="item item-row">
+          <span class="name">Kopi Peng</span><span class="dots"></span><span class="price">$2.20</span>
+          <span class="desc">Iced kopi for hot afternoons. Shiok.</span>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <h3>Teh (Tea)</h3>
+        <div class="item item-row">
+          <span class="name">Teh</span><span class="dots"></span><span class="price">$1.80</span>
+          <span class="desc">Pulled tea with condensed milk.</span>
+        </div>
+        <div class="item item-row">
+          <span class="name">Teh-O Ice Limau</span><span class="dots"></span><span class="price">$2.40</span>
+          <span class="desc">Iced lime tea — sharp, sweet, refreshing.</span>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <h3>To Eat</h3>
+        <div class="item item-row">
+          <span class="name">Kaya Toast Set</span><span class="dots"></span><span class="price">$5.50</span>
+          <span class="desc">Charcoal-grilled toast, house kaya, cold butter, two soft-boiled eggs, and a kopi or teh of your choice.</span>
+        </div>
+        <div class="item item-row">
+          <span class="name">Soft-Boiled Eggs (2)</span><span class="dots"></span><span class="price">$2.40</span>
+          <span class="desc">With dark soy sauce and white pepper.</span>
+        </div>
+        <div class="item item-row">
+          <span class="name">Mee Siam</span><span class="dots"></span><span class="price">$4.80</span>
+          <span class="desc">Weekends only, while stocks last — usually gone by 11am.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIND US + HOURS -->
+  <section id="find-us">
+    <p class="section-note">Come down</p>
+    <h2>Find Us &amp; Opening Hours</h2>
+    <p class="lede">We're a five-minute walk from Sengkang MRT — follow the smell of roasting kopi beans.</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Find Us</h3>
+        <p><strong>Can Lah Coffee</strong><br>
+        Blk 21 Sengkang Central, #01-08<br>
+        Singapore 545021</p>
+        <p>Phone / WhatsApp: <a href="tel:+6561234567">6123 4567</a><br>
+        Email: <a href="mailto:hello@canlahcoffee.sg">hello@canlahcoffee.sg</a></p>
+        <p>Nearest MRT: Sengkang (NE16) — Exit B, 5 min walk.<br>
+        Buses 27, 83 and 119 stop right outside.</p>
+        <span class="pill">Halal-friendly kitchen</span>
+      </div>
+
+      <div class="info-card green" id="hours">
+        <h3>Opening Hours</h3>
+        <div class="hours-row"><span class="day">Mon – Fri</span><span>7:00am – 7:00pm</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span>7:30am – 5:00pm</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span>8:00am – 3:00pm</span></div>
+        <div class="hours-row"><span class="day">Public Holidays</span><span>8:00am – 1:00pm</span></div>
+        <p style="margin-top:14px; font-size:0.9rem;">Last orders 30 minutes before closing. Kaya toast sells out — come early on weekends!</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="brand">Can Lah Coffee</span>
+  Brewed with love (and a cotton sock) in Sengkang since 2021.<br>
+  &copy; 2026 Can Lah Coffee Pte Ltd. All rights reserved.
+</footer>
+
+<!-- PASTE YOUR AGENTX CHATBOT EMBED SNIPPET HERE (just below this comment, before </body>) -->
+<script src="https://www.gptbots.ai/widget/wepvbqtsqxpgxemmwsajfh1/chat.js"></script>
+
+</body>
+</html>
